@@ -1,24 +1,24 @@
 
 
-# **A Hackathon Blueprint: Deploying a UDF-Enhanced NVIDIA AI-Q Agent on AWS EKS**
+# **A Hackathon Blueprint: Deploying a UDR-Enhanced NVIDIA AI-Q Agent on AWS EKS**
 
 ## **Executive Summary: An Integrated Blueprint for the Hackathon**
 
-This report details a complete, integrated solution for the "Agentic AI Unleashed: AWS & NVIDIA Hackathon." The architecture synthesizes two distinct NVIDIA blueprints—the AI-Q Research Assistant and Universal Deep Research (UDF)—into a novel, two-level agentic system. This system is designed for deployment on a high-performance AWS EKS cluster, provisioned using Terraform and powered by the hackathon-mandated NVIDIA NIM microservices.
+This report details a complete, integrated solution for the "Agentic AI Unleashed: AWS & NVIDIA Hackathon." The architecture synthesizes two distinct NVIDIA blueprints—the AI-Q Research Assistant and Universal Deep Research (UDR)—into a novel, two-level agentic system. This system is designed for deployment on a high-performance AWS EKS cluster, provisioned using Terraform and powered by the hackathon-mandated NVIDIA NIM microservices.
 
-The core architectural vision involves a user interacting with a CopilotKit UI. This UI communicates with a FastAPI backend, which runs the primary AI-Q agent. This agent, built on LangGraph, orchestrates a "Deep Research" flow.1 The central innovation of this design is the integration of the NVIDIA UDF prototype 2 as a *dynamic tool* available to the AI-Q agent. This allows the agent to move beyond predefined RAG pipelines and, when a task's complexity warrants, *dynamically generate and execute a new research strategy on the fly* using UDF's "strategy-as-code" engine.3
+The core architectural vision involves a user interacting with a CopilotKit UI. This UI communicates with a FastAPI backend, which runs the primary AI-Q agent. This agent, built on LangGraph, orchestrates a "Deep Research" flow.1 The central innovation of this design is the integration of the NVIDIA UDR prototype 2 as a *dynamic tool* available to the AI-Q agent. This allows the agent to move beyond predefined RAG pipelines and, when a task's complexity warrants, *dynamically generate and execute a new research strategy on the fly* using UDR's "strategy-as-code" engine.3
 
 The end-to-end flow is as follows:
 
 1. **UI (CopilotKit):** The user submits a complex research prompt (e.g., "Generate a report on 'NIMs on EKS' and include a cost-benefit analysis").  
 2. **Backend (FastAPI \+ CopilotKit SDK):** The request is received by the FastAPI backend, which is configured to stream the agent's internal state back to the UI in real-time.5  
 3. **Agent (AI-Q LangGraph):** The main LangGraph agent, based on the NVIDIA NeMo Agent Toolkit 7, receives the prompt. Its "Planner" node, powered by the llama-3 1-nemotron-nano-8B-v1 NIM, recognizes this as a complex task.  
-4. **Tool Invocation (UDF):** The agent formulates a natural language strategy (e.g., "1. Search web for 'NIMs on EKS'. 2\. Search internal docs for 'cost analysis'. 3\. Synthesize findings.") and calls a custom execute\_dynamic\_strategy tool.  
-5. **Strategy Execution (UDF Core):** This tool, leveraging the UDF prototype's logic, compiles the natural language strategy into an executable Python code snippet.3  
+4. **Tool Invocation (UDR):** The agent formulates a natural language strategy (e.g., "1. Search web for 'NIMs on EKS'. 2\. Search internal docs for 'cost analysis'. 3\. Synthesize findings.") and calls a custom execute\_dynamic\_strategy tool.  
+5. **Strategy Execution (UDR Core):** This tool, leveraging the UDR prototype's logic, compiles the natural language strategy into an executable Python code snippet.3  
 6. **NIM Calls (EKS):** The generated Python code executes within the cluster, making in-network calls to:  
    * The Retrieval Embedding NIM 9 for RAG queries.  
    * The llama-3 1-nemotron-nano-8B-v1 NIM 10 for summarization, analysis, and reasoning.  
-7. **Response & Visualization:** The UDF tool returns a structured result to the AI-Q agent, which formats the final report. Throughout this process, the CopilotKit UI receives live state updates (e.g., "Planning...", "Executing dynamic strategy...", "Calling Nemotron NIM..."), visualizing the agentic flow as required.11
+7. **Response & Visualization:** The UDR tool returns a structured result to the AI-Q agent, which formats the final report. Throughout this process, the CopilotKit UI receives live state updates (e.g., "Planning...", "Executing dynamic strategy...", "Calling Nemotron NIM..."), visualizing the agentic flow as required.11
 
 The following table provides a "bill of materials" for the project, mapping the logical components of the application to the specific technologies and blueprints being used.
 
@@ -29,7 +29,7 @@ The following table provides a "bill of materials" for the project, mapping the 
 | **User Interface** | React / Next.js | AG-UI / CopilotKit | useCoAgentStateRender for flow visualization 11 |
 | **Agent Backend** | FastAPI | NVIDIA AI-Q Blueprint | aiq-aira Python package 1 |
 | **Agent Framework** | LangGraph | NVIDIA NeMo Agent Toolkit | StateGraph for stateful agent \[7, 12\] |
-| **Dynamic Strategy** | Python Execution | NVIDIA UDF | "Strategy-as-Code" compiler 3 |
+| **Dynamic Strategy** | Python Execution | NVIDIA UDR | "Strategy-as-Code" compiler 3 |
 | **Reasoning LLM** | NVIDIA NIM | Nemotron | llama-3 1-nemotron-nano-8B-v1 \[13\] |
 | **Embedding Model** | NVIDIA NIM | NeMo Retriever | text-embedding-nim 9 |
 | **RAG Pipeline** | Microservices | NVIDIA RAG Blueprint | Integrated by AI-Q 1 |
@@ -39,9 +39,9 @@ The following table provides a "bill of materials" for the project, mapping the 
 
 ---
 
-## **Part I: The Agentic Core: Synthesizing AI-Q and UDF**
+## **Part I: The Agentic Core: Synthesizing AI-Q and UDR**
 
-This section details the "brain" of the application: the Python backend that fuses the production-ready AI-Q blueprint with the dynamic UDF prototype.
+This section details the "brain" of the application: the Python backend that fuses the production-ready AI-Q blueprint with the dynamic UDR prototype.
 
 ### **The Foundation: AI-Q Research Assistant Blueprint**
 
@@ -49,16 +49,16 @@ The NVIDIA AI-Q Research Assistant blueprint 1 serves as the starting point. Its
 
 Crucially, this blueprint is built on the **NVIDIA NeMo Agent Toolkit** 1, which provides the **LangGraph** framework. This directly satisfies the need for a stateful, multi-step agentic framework.12 The AI-Q agent already implements a "Deep Research" flow (plan, search, write, reflect) and a "Parallel Search" capability that consults both a RAG service and a web search (Tavily).1 This existing graph will be extended.
 
-### **The Innovation: Integrating UDF as a Dynamic Tool**
+### **The Innovation: Integrating UDR as a Dynamic Tool**
 
-A superficial analysis might suggest AI-Q and UDF 2 are competing research agents. However, a deeper analysis reveals a powerful symbiosis. AI-Q is a *persistent LangGraph agent* 1, while UDF is a *strategy-as-code compiler* that converts natural language plans into executable Python snippets.3 The UDF prototype UI even features a "strategy editing text area" for a human user.8 In this architecture, the AI-Q agent will replace the human, programmatically writing a strategy that UDF compiles and executes.
+A superficial analysis might suggest AI-Q and UDR 2 are competing research agents. However, a deeper analysis reveals a powerful symbiosis. AI-Q is a *persistent LangGraph agent* 1, while UDR is a *strategy-as-code compiler* that converts natural language plans into executable Python snippets.3 The UDR prototype UI even features a "strategy editing text area" for a human user.8 In this architecture, the AI-Q agent will replace the human, programmatically writing a strategy that UDR compiles and executes.
 
-The implementation will involve isolating the core UDF logic (from its scan\_research.py file 2) into a Python function: def execute\_dynamic\_strategy(natural\_language\_plan: str) \-\> dict:.
+The implementation will involve isolating the core UDR logic (from its scan\_research.py file 2) into a Python function: def execute\_dynamic\_strategy(natural\_language\_plan: str) \-\> dict:.
 
 This function will:
 
-1. Use the UDF compiler to convert the natural\_language\_plan into an "actionable research orchestration code snippet".8  
-2. Execute this code in an isolated environment, as UDF intends.4  
+1. Use the UDR compiler to convert the natural\_language\_plan into an "actionable research orchestration code snippet".8  
+2. Execute this code in an isolated environment, as UDR intends.4  
 3. The executed code will then make its own calls to the NIMs (for search, summarization, etc.), which are available as internal cluster services.  
 4. Finally, it will return the synthesized report or data.
 
@@ -89,7 +89,7 @@ class AgentState(TypedDict):
 def planner\_node(state: AgentState):  
     """  
     Calls the nemotron-nano-8b NIM to analyze the prompt.  
-    Decides whether to use simple RAG or complex UDF strategy.  
+    Decides whether to use simple RAG or complex UDR strategy.  
     """  
     prompt \= state\["research\_prompt"\]  
     \#... (code to call nemotron-nano NIM)  
@@ -102,15 +102,15 @@ def planner\_node(state: AgentState):
 
 def dynamic\_strategy\_node(state: AgentState):  
     """  
-    This node invokes the UDF "strategy-as-code" engine.  
+    This node invokes the UDR "strategy-as-code" engine.  
     """  
     plan \= state\["plan"\]  
-    new\_log \= f"Executing dynamic UDF strategy: {plan}"  
+    new\_log \= f"Executing dynamic UDR strategy: {plan}"  
       
-    \# Calls the wrapped UDF logic  
+    \# Calls the wrapped UDR logic  
     result \= execute\_dynamic\_strategy(plan)   
       
-    new\_log\_2 \= "UDF execution finished."  
+    new\_log\_2 \= "UDR execution finished."  
       
     return {  
         "dynamic\_strategy\_result": result,   
@@ -201,7 +201,7 @@ from.agent import create\_agent\_graph
 \# Initialize the AI-Q FastAPI app  
 app \= FastAPI(  
     title="AI-Q Research Assistant Backend",  
-    description="Backend service for the AI-Q agent with UDF and CopilotKit integration."  
+    description="Backend service for the AI-Q agent with UDR and CopilotKit integration."  
 )
 
 \#... (all of AI-Q's existing endpoints for RAG, etc.)...
@@ -335,14 +335,14 @@ A critical architectural decision is the choice of deployment platform, stipulat
 1. The Reasoning NIM (nemotron-nano-8b)  
 2. The Embedding NIM  
 3. The AI-Q FastAPI/LangGraph Agent Backend  
-4. The UDF Python Executor  
+4. The UDR Python Executor  
 5. The NVIDIA RAG services that AI-Q depends on 1
 
 Deploying five separate SageMaker Endpoints 22 would be operationally complex and cost-prohibitive. Furthermore, the agent backend, a custom FastAPI app, is not a SageMaker model. Therefore, Amazon EKS is the superior platform, as it is designed to host all these components cohesively in a single, networked, and resource-managed environment.
 
 ### **Path 1: The Integrated EKS Architecture (Recommended)**
 
-This architecture deploys all components—NIMs, RAG services, and the custom AI-Q/UDF Agent—as services within a single EKS cluster.
+This architecture deploys all components—NIMs, RAG services, and the custom AI-Q/UDR Agent—as services within a single EKS cluster.
 
 * **Service Discovery:** The agent backend (running in its pod) finds the reasoning NIM by calling its internal Kubernetes DNS name (e.g., http://nemotron-nano.nim.svc.cluster.local). This connection is secure, incurs zero network latency, and is free.  
 * **GPU Provisioning:** The cluster will use **Karpenter** 15 for on-demand resource provisioning. When a NIM Deployment requests a GPU (via resources: { limits: { "nvidia.com/gpu": 1 } }), Karpenter will detect this request. It will automatically provision a new g5.2xlarge or g5.48xlarge spot instance 15, which features NVIDIA A10G Tensor Core GPUs.25 The **NVIDIA GPU Operator** 26, also installed in the cluster, will then automatically install the necessary drivers, enabling the NIM pod to be scheduled.
@@ -686,12 +686,12 @@ For the "Agentic AI Unleashed: AWS & NVIDIA Hackathon," the **Terraform EKS (Par
 ### **Winning Hackathon Strategy**
 
 1. **Day 1 (Infrastructure):** Immediately clone the awslabs/data-on-eks repo.15 Configure your TF\_VAR\_ngc\_api\_key and run ./install.sh. While this \~20-minute process runs, proceed to step 2\.  
-2. **Day 1 (Agent Core):** Begin coding the **Agentic Core (Part I)**. Wrap the UDF logic 3, define the AgentState TypedDict, and build the LangGraph StateGraph.18  
+2. **Day 1 (Agent Core):** Begin coding the **Agentic Core (Part I)**. Wrap the UDR logic 3, define the AgentState TypedDict, and build the LangGraph StateGraph.18  
 3. **Day 1 (NIMs):** Once the cluster is up, deploy the nemotron-nano-8b 10 and text-embedding-nim 9 using the Helm charts.  
 4. **Day 1 (Backend):** Implement the **Backend Glue (Part II)**. Add the copilotkit SDK 5 to the AI-Q FastAPI main.py and test the /copilotkit endpoint.  
 5. **Day 2 (UI & Deployment):** Build the **Frontend Visualization (Part II)**. Create the AgentFlowDisplay component using the useCoAgentStateRender hook.11 At the same time, containerize the agent backend, push it to ECR, and deploy it to the EKS cluster using the agent-deployment.yaml manifest.  
 6. **Day 2 (Test & Refine):** Test the end-to-end flow. The majority of coding time should be focused on the agent-UI loop, as the IaaC has handled the infrastructure.  
-7. **Final Presentation:** Ensure the presentation clearly visualizes the agentic flow on the UI, explains the EKS \+ Karpenter \+ NIM backend, and highlights the novel synthesis of AI-Q and UDF as the project's core innovation.
+7. **Final Presentation:** Ensure the presentation clearly visualizes the agentic flow on the UI, explains the EKS \+ Karpenter \+ NIM backend, and highlights the novel synthesis of AI-Q and UDR as the project's core innovation.
 
 #### **Works cited**
 
