@@ -32,7 +32,7 @@
 ## 📸 Screenshots
 
 ### Agent Flow Visualization
-![Agent Flow](data/screenshots/agent-atatus.jpg)
+![Agent Flow](data/screenshots/agent-flow.jpg)
 
 ### Real-Time Agent Status  
 ![Agent Status](data/screenshots/agent-status.jpg)
