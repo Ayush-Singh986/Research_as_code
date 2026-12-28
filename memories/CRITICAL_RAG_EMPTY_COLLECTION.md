@@ -66,7 +66,7 @@ kubectl scale deployment/rag-ingest-server --replicas=1 -n rag-blueprint
 kubectl wait --for=condition=available deployment/rag-ingest-server -n rag-blueprint --timeout=5m
 
 # 3. Run ingest script
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 python3 scripts/ingest_tariffs_to_rag.py
 
 # 4. Verify collection has documents
@@ -118,7 +118,7 @@ kubectl scale deployment/llama-instruct-nim --replicas=0 -n nim
 kubectl scale deployment/rag-ingest-server --replicas=1 -n rag-blueprint
 
 # Ingest documents
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 python3 scripts/ingest_tariffs_to_rag.py \
   --rag-url http://rag-ingest-server.rag-blueprint.svc.cluster.local:8082 \
   --collection-name us_tariffs \

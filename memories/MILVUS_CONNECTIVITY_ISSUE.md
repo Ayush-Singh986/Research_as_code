@@ -229,7 +229,7 @@ Only the RAG *tool call* fails, not the UDR *feature itself*.
 
 ```bash
 # Quick Fix: Deploy Standalone Milvus
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 kubectl create -f - << EOF
 apiVersion: apps/v1
 kind: StatefulSet

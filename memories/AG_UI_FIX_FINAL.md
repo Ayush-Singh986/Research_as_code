@@ -141,7 +141,7 @@ AgentFlowDisplay renders:
 
 ### Step 1: Rebuild Frontend
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 AWS_REGION=us-west-2
 BACKEND_URL=$(kubectl get svc aiq-agent-service -n aiq-agent -o jsonpath='{.status.loadBalancer.ingress[0].hostname}')

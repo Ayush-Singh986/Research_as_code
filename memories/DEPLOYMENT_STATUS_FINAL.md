@@ -146,13 +146,13 @@ Storage: EBS-backed PVCs (persistent across sleep/wake)
   
 ### Available for Ingestion
 - 138 total PDF chapters from US Harmonized Tariff Schedule
-- Located in: `/home/csaba/repos/AIML/Research_as_a_Code/data/tariffs/`
+- Located in: `YOUR_PROJECT_ROOT/data/tariffs/`
 - Ingestion script: `scripts/ingest_tariffs.py` (✅ fixed)
 
 ### Full Ingestion (Optional)
 To load all 138 chapters:
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 kubectl port-forward -n rag-blueprint svc/milvus-standalone 19530:19530 &
 kubectl port-forward -n nim svc/embedding-service 8001:8000 &
 export MILVUS_HOST="localhost" MILVUS_PORT="19530" EMBEDDING_NIM_URL="http://localhost:8001"

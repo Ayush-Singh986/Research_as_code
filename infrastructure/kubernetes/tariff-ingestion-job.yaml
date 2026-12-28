@@ -187,6 +187,6 @@ spec:
           defaultMode: 0755
       - name: tariff-data
         hostPath:
-          path: /home/csaba/repos/AIML/Research_as_a_Code/data/tariffs
+          path: YOUR_PROJECT_ROOT/data/tariffs
           type: Directory
 

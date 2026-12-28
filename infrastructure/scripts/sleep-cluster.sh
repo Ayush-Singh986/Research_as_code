@@ -75,7 +75,7 @@ echo ""
 echo "💰 Cost savings: ~90% reduction in compute costs"
 echo ""
 echo "To wake up the cluster:"
-echo "  bash /home/csaba/repos/AIML/Research_as_a_Code/infrastructure/scripts/wake-cluster.sh"
+echo "  bash YOUR_PROJECT_ROOT/infrastructure/scripts/wake-cluster.sh"
 echo ""
 
 exit 0

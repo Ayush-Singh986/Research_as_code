@@ -38,7 +38,7 @@ spec:
       volumes:
       - name: data
         hostPath:
-          path: /home/csaba/repos/AIML/Research_as_a_Code/data
+          path: YOUR_PROJECT_ROOT/data
           type: Directory
       - name: scripts
         configMap:

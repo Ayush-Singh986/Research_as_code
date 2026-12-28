@@ -1,4 +1,4 @@
-#!/home/csaba/repos/AIML/Research_as_a_Code/venv/bin/python
+#!/usr/bin/env python3
 """
 Ingest documents directly into Milvus using pymilvus (same as backend)
 Uses the same approach as the AI-Q agent for consistency

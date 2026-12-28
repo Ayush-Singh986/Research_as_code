@@ -23,7 +23,7 @@ AWS EKS (Running) ❌ Still Old Code
 ### Step 1: Commit Changes
 
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 
 # Stage all changes
 git add backend/main.py
@@ -229,7 +229,7 @@ Report displayed
 The code changes are only on your local machine. Run:
 
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 git add -A
 git commit -m "Fix streaming timeout and CopilotKit integration"
 cd infrastructure/kubernetes

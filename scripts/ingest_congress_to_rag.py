@@ -23,7 +23,7 @@ class CongressRAGIngestion:
         self,
         rag_ingest_url: str = "http://localhost:8081/v1",
         collection_name: str = "congress",
-        data_dir: str = "/home/csaba/repos/AIML/Research_as_a_Code/data/congress"
+        data_dir: str = "YOUR_PROJECT_ROOT/data/congress"
     ):
         # Normalize URL
         self.rag_ingest_url = rag_ingest_url.rstrip('/')

@@ -236,7 +236,7 @@ Chunk 2: "Special provisions apply for organic products. These require
 ### **1. Build Updated Docker Image:**
 
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 
 # Build with LlamaIndex
 docker build -f docker/ingestion-docling.Dockerfile -t docling-ingestion:v3-semantic .

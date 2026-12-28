@@ -73,7 +73,7 @@ echo "   • Embedding NIM: ~2-5 minutes"
 echo "   • Instruct LLM NIM: ~5-20 minutes (TensorRT build)"
 echo ""
 echo "💡 To monitor readiness and wait for completion:"
-echo "   bash /home/csaba/repos/AIML/Research_as_a_Code/infrastructure/scripts/monitor-cluster-readiness.sh"
+echo "   bash YOUR_PROJECT_ROOT/infrastructure/scripts/monitor-cluster-readiness.sh"
 echo ""
 
 exit 0

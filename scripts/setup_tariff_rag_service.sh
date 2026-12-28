@@ -9,7 +9,7 @@ echo "Using NVIDIA RAG Blueprint Service"
 echo "=========================================="
 echo ""
 
-PROJECT_ROOT="/home/csaba/repos/AIML/Research_as_a_Code"
+PROJECT_ROOT="YOUR_PROJECT_ROOT"
 cd "$PROJECT_ROOT"
 
 # Check if RAG service is accessible

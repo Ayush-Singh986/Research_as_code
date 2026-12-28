@@ -225,7 +225,7 @@ WARNING: ⚠️ Stream cancelled for thread_id=research-a1b2c3d4
 ### Quick Deploy (Backend Only):
 
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 
 # Commit changes
 git add backend/main.py frontend/app/components/CopilotAgentDisplay.tsx

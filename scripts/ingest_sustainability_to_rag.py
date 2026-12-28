@@ -23,7 +23,7 @@ class SustainabilityRAGIngestion:
         self,
         rag_ingest_url: str = "http://localhost:8081/v1",
         collection_name: str = "sustainability",
-        data_dir: str = "/home/csaba/repos/AIML/Research_as_a_Code/data/sustainability"
+        data_dir: str = "YOUR_PROJECT_ROOT/data/sustainability"
     ):
         # Normalize URL
         self.rag_ingest_url = rag_ingest_url.rstrip('/')

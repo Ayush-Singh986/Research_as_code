@@ -7,7 +7,7 @@
 ### Step 1: Run the Setup Script (10-20 minutes)
 
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 ./scripts/setup_tariff_rag_service.sh
 ```
 

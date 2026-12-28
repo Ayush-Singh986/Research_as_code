@@ -63,7 +63,7 @@ kubectl port-forward -n rag-blueprint svc/ingestor-server 8082:8082 &
 ### Step 2: Run the Ingestion Script
 
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 
 # Run the automated setup
 ./scripts/setup_tariff_rag_service.sh

@@ -199,7 +199,7 @@ annotations:
 ## 📦 Deployment Commands
 
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 
 # 1. Commit all changes
 git add backend/main.py \

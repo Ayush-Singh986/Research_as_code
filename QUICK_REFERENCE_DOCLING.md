@@ -3,7 +3,7 @@
 ## 🚀 One-Command Ingestion
 
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code
+cd YOUR_PROJECT_ROOT
 ./scripts/run_docling_ingestion.sh
 ```
 

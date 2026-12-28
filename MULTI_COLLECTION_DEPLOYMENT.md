@@ -34,7 +34,7 @@ This shows the running backend still expects `str`, not `Union[str, List[str]]`.
 ### **Option A: Rebuild Backend Image** (Recommended)
 
 ```bash
-cd /home/csaba/repos/AIML/Research_as_a_Code/backend
+cd YOUR_PROJECT_ROOT/backend
 
 # Build new image
 docker build -t aiq-backend:multi-collection .

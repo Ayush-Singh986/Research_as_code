@@ -23,7 +23,7 @@ class RAGServiceIngestion:
         self,
         rag_ingest_url: str = "http://localhost:8082/v1",
         collection_name: str = "us_tariffs",
-        tariff_dir: str = "/home/csaba/repos/AIML/Research_as_a_Code/data/tariffs"
+        tariff_dir: str = "YOUR_PROJECT_ROOT/data/tariffs"
     ):
         # Normalize URL
         self.rag_ingest_url = rag_ingest_url.rstrip('/')
@@ -236,7 +236,7 @@ def main():
     )
     parser.add_argument(
         "--tariff-dir",
-        default="/home/csaba/repos/AIML/Research_as_a_Code/data/tariffs",
+        default="YOUR_PROJECT_ROOT/data/tariffs",
         help="Directory containing tariff PDFs"
     )
     parser.add_argument(
