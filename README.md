@@ -10,6 +10,35 @@
 
 ---
 
+## 👨‍💻 Built By
+
+[![Built by Ayush-Singh986](https://img.shields.io/badge/Built_by-Ayush--Singh986-007ACC?logo=github&logoColor=white)](https://github.com/Ayush-Singh986)
+[![Commit Activity](https://img.shields.io/github/commit-activity/m/Ayush-Singh986/Research_as_code?logo=github&logoColor=white)](https://github.com/Ayush-Singh986/Research_as_code)
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Ayush-Singh986&show_icons=true&theme=dark&hide=stars&count_private=true)
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Ayush-Singh986&layout=compact&theme=dark)
+
+---
+
+**Key Contributions:**
+- ✅ Architecture design and implementation
+- ✅ UDR integration with AI-Q agent
+- ✅ AWS EKS infrastructure as code
+- ✅ CopilotKit real-time visualization
+- ✅ Cost optimization strategies
+
+---
+
+## 📸 Screenshots
+
+### Agent Flow Visualization
+![Agent Flow](data/screenshots/agent-flow.png)
+
+### Real-Time Agent Status
+![Agent Status](data/screenshots/agent-status.png)
+
+---
+
 ## 🎯 Project Overview
 
 This project implements a novel architecture that synthesizes two distinct NVIDIA AI blueprints:
