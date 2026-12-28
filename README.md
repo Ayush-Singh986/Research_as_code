@@ -639,10 +639,3 @@ kubectl exec -n aiq-agent deployment/aiq-agent-backend -- \
 
 ---
 
-## 📧 Contact
-
-For questions about this hackathon submission:
-- GitHub Issues: [Create an issue](https://github.com/yourusername/Research_as_a_Code/issues)
-- Hackathon: AWS & NVIDIA Agentic AI Unleashed 2025
-
-**Built with ❤️ using NVIDIA AI and AWS EKS**
